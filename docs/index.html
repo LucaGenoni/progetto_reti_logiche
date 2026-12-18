@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bounding-box area in VHDL, cycle by cycle</title>
+<meta name="description" content="A 2018 VHDL exam project that finds the bounding box of an image, simulated clock edge by clock edge in the browser next to a faster 2026 version.">
+<link rel="canonical" href="https://lucagenoni.github.io/progetto_reti_logiche/">
+<meta name="theme-color" content="#f4f2ec">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bounding-box area in VHDL, cycle by cycle">
+<meta property="og:description" content="Draw an image, press Play and watch a 2018 VHDL state machine and its 2026 rewrite compute the area, one clock edge at a time.">
+<meta property="og:url" content="https://lucagenoni.github.io/progetto_reti_logiche/">
+<meta property="og:image" content="https://lucagenoni.github.io/progetto_reti_logiche/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bounding-box area in VHDL: the state chart of the 2026 rewrite.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="intro">
+  <p class="kicker">Logic Networks · Politecnico di Milano · 2018</p>
+  <h1>Bounding-box area in VHDL</h1>
+  <p class="lead">A 2018 exam project in VHDL: find the smallest rectangle around the bright pixels of an image. Here it runs in the browser, next to a faster version written in 2026.</p>
+  <p class="links"><a href="https://github.com/LucaGenoni/progetto_reti_logiche">Source code and details</a> · <a href="https://github.com/MatteoFormentin/progetto_reti_logiche">Original by Matteo Formentin</a></p>
+</header>
+
+<noscript><p class="warning">The simulator needs JavaScript.</p></noscript>
+
+<main>
+<section id="simulator" aria-labelledby="simulator-title">
+  <h2 id="simulator-title">Run it</h2>
+  <p>Pick a version and an image, press Play. Space plays, arrows step.</p>
+
+  <div class="toolbar" role="toolbar" aria-label="Simulator controls">
+    <div class="toolbar-row">
+      <fieldset class="designs">
+        <legend class="visually-hidden">Version</legend>
+        <label><input type="radio" name="design" value="2018" checked><span>2018</span></label>
+        <label><input type="radio" name="design" value="2026"><span>2026</span></label>
+      </fieldset>
+      <label class="field">Image
+        <select id="preset">
+          <option value="testbench4">2018 testbench 4 (24 × 7)</option>
+          <option value="testbench3">2018 testbench 3 (24 × 7)</option>
+          <option value="testbench2">2018 testbench 2 (24 × 7, threshold 0)</option>
+          <option value="testbench1">2018 testbench 1 (24 × 7, nothing found)</option>
+          <option value="testbenchextra1">2018 extra testbench (100 × 200)</option>
+          <option value="random">Random 16 × 12</option>
+          <option value="blank">Blank 12 × 8</option>
+        </select>
+      </label>
+      <label class="field">Speed
+        <select id="speed">
+          <option value="4">4 edges/s</option>
+          <option value="20" selected>20 edges/s</option>
+          <option value="200">200 edges/s</option>
+          <option value="5000">5000 edges/s</option>
+        </select>
+      </label>
+    </div>
+    <div class="toolbar-row transport" role="group" aria-label="Clock">
+      <button id="first" type="button" title="First edge" aria-label="First edge">⏮</button>
+      <button id="back" type="button" title="One edge back (←)" aria-label="One edge back">◀</button>
+      <button id="play" type="button" class="primary">Play</button>
+      <button id="step" type="button" title="One edge forward (→)" aria-label="One edge forward">▶</button>
+      <button id="last" type="button" title="Last edge" aria-label="Last edge">⏭</button>
+      <span class="clock" title="The clock: it flips on every rising edge"><span id="clock-led" class="led" aria-hidden="true"></span>clk</span>
+      <label class="scrub">Edge <input id="cursor" type="range" min="0" max="0" value="0"> <output id="cursor-value">0</output></label>
+      <output id="toolbar-state" class="toolbar-state" aria-live="off"></output>
+    </div>
+  </div>
+
+  <div class="lab">
+    <div class="panel" id="image-panel">
+      <div class="controls">
+        <label>Threshold <input id="threshold" type="number" min="0" max="255" value="21"></label>
+        <label>Brush <input id="brush" type="range" min="0" max="255" value="255"> <output id="brush-value">255</output></label>
+      </div>
+      <canvas id="grid" aria-label="The image in memory. Click or drag to paint with the brush value; right-click or hold Shift to paint 0."></canvas>
+      <p class="legend"><span class="swatch hit"></span> above threshold <span class="swatch box"></span> rectangle <span class="swatch now"></span> address being read. Faded pixels: not read yet.</p>
+      <details class="edit">
+        <summary>Image size</summary>
+        <div class="controls">
+          <label>Columns <input id="columns" type="number" min="0" max="255" value="24"></label>
+          <label>Rows <input id="rows" type="number" min="0" max="255" value="7"></label>
+          <label title="The byte right after the last pixel">Byte after the image <input id="after" type="number" min="0" max="255" value="0"></label>
+        </div>
+      </details>
+      <p id="result" class="result" aria-live="polite"></p>
+      <div class="wave-frame" id="wave-single"><canvas id="wave-live" aria-label="Waveform of the ports around the current edge"></canvas></div>
+    </div>
+
+    <div class="panel" id="machine-panel">
+      <figure class="chart">
+        <div class="chart-frame" id="chart-frame">
+          <img src="state-chart.png" alt="State chart of the component drawn in 2018: twenty states from START_WAIT to DONE_LOW." width="2198" height="1387">
+          <div id="highlight" hidden></div>
+        </div>
+        <div class="chart-svg" id="chart-svg" hidden></div>
+        <figcaption><span id="chart-caption">2018 state chart (in Italian).</span> <a id="chart-full" href="state-chart.png" target="_blank" rel="noopener">Open full size</a></figcaption>
+      </figure>
+      <dl id="ports" class="ports"></dl>
+    </div>
+  </div>
+
+  <div id="compare" class="compare" aria-live="polite"></div>
+</section>
+
+<section id="design" aria-labelledby="design-title">
+  <h2 id="design-title">Notes</h2>
+  <ul class="notes">
+    <li><strong>2018:</strong> reads every pixel, 6 to 10 clock edges each.</li>
+    <li><strong>2026:</strong> pipelined reads; the four sides close in, the inside is skipped.</li>
+    <li><strong>No hand-written model:</strong> the page simulates the circuit synthesised from the VHDL (<a href="project_reti_logiche.vhd">2018</a>, <a href="ottimizzazione.vhd">2026</a>), checked against GHDL on every edge.</li>
+  </ul>
+
+  <h3>On an iCE40 FPGA</h3>
+  <table>
+    <thead><tr><th></th><th scope="col">2018</th><th scope="col">2026</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Logic cells (of 7680)</th><td>741</td><td>1042</td></tr>
+      <tr><th scope="row">Flip-flops</th><td>193</td><td>309</td></tr>
+      <tr><th scope="row">Maximum clock</th><td>82 MHz</td><td>77 MHz</td></tr>
+      <tr><th scope="row">Clock edges, testbench 4</th><td>1061</td><td>190</td></tr>
+    </tbody>
+  </table>
+
+  <h3>The same run in GHDL</h3>
+  <div class="wave-frame scroll"><canvas id="wave-ghdl" aria-label="Waveform of the ports for 2018 testbench 4, recorded by GHDL"></canvas></div>
+
+  <p>How it works, the tests, the glossary and how to run it: <a href="https://github.com/LucaGenoni/progetto_reti_logiche#readme">README</a>.</p>
+</section>
+</main>
+
+<footer>
+  <p>Matteo Formentin and Luca Genoni, Logic Networks, Politecnico di Milano, 2018. Revisited in 2026.</p>
+</footer>
+</body>
+</html>

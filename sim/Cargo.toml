@@ -1,0 +1,19 @@
+# Cycle-accurate model of the VHDL component, for the web page in docs/.
+# Built for wasm32-unknown-unknown without wasm-bindgen: a few exported
+# functions that read and write the module's linear memory.
+[package]
+name = "sim"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

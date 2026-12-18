@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1330 562" width="1330" height="562" font-family="Helvetica, Arial, sans-serif">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e1e1c"/></marker></defs>
+  <rect width="1330" height="562" fill="#fff"/>
+  <g class="start">
+    <circle cx="130" cy="22" r="7" fill="#e8211b"/>
+    <path d="M 130,29 L 130,60" fill="none" stroke="#1e1e1c" stroke-width="1.4" marker-end="url(#arrow)"/>
+    <text x="122" y="44" text-anchor="end" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">reset</text>
+  </g>
+  <g class="edge" data-from="IDLE" data-to="IDLE">
+    <path d="M 170,60 C 170,30 195,30 195,60" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="202" y="40" text-anchor="start" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">wait</text>
+  </g>
+  <g class="edge" data-from="IDLE" data-to="HEADER">
+    <path d="M 210,80 L 590,80" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="400" y="73" text-anchor="middle" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">i_start = 1</text>
+  </g>
+  <g class="edge" data-from="HEADER" data-to="HEADER">
+    <path d="M 710,60 C 710,30 735,30 735,60" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="742" y="40" text-anchor="start" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">3 header bytes</text>
+  </g>
+  <g class="edge" data-from="HEADER" data-to="SIZE">
+    <path d="M 750,80 L 1130,80" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="940" y="73" text-anchor="middle" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">otherwise</text>
+  </g>
+  <g class="edge" data-from="HEADER" data-to="MULTIPLY">
+    <path d="M 740,100 L 740,125 L 1310,125 L 1310,480 L 1290,480" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="1025" y="119" text-anchor="middle" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">threshold = 0</text>
+  </g>
+  <g class="edge" data-from="HEADER" data-to="WRITE_HIGH">
+    <path d="M 670,100 L 670,145 L 795,145 L 795,452 L 900,452 L 900,460" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="787" y="300" text-anchor="end" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">empty image: area 0</text>
+  </g>
+  <g class="edge" data-from="SIZE" data-to="SCAN_TOP">
+    <path d="M 1210,100 L 1210,190" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="1202" y="165" text-anchor="end" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">last address</text>
+  </g>
+  <g class="edge" data-from="SCAN_TOP" data-to="SCAN_TOP">
+    <path d="M 1170,230 C 1170,260 1195,260 1195,230" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="1163" y="252" text-anchor="end" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">forward</text>
+  </g>
+  <g class="edge" data-from="SCAN_TOP" data-to="SCAN_BOTTOM">
+    <path d="M 1130,210 L 750,210" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="940" y="203" text-anchor="middle" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">hit: top row</text>
+  </g>
+  <g class="edge" data-from="SCAN_TOP" data-to="WRITE_HIGH">
+    <path d="M 1250,230 L 1250,272 L 805,272 L 805,440 L 920,440 L 920,460" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="1020" y="266" text-anchor="middle" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">no hit: area 0</text>
+  </g>
+  <g class="edge" data-from="SCAN_BOTTOM" data-to="SCAN_BOTTOM">
+    <path d="M 650,230 C 650,260 675,260 675,230" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="682" y="252" text-anchor="start" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">backward</text>
+  </g>
+  <g class="edge" data-from="SCAN_BOTTOM" data-to="LEFT_INIT">
+    <path d="M 590,210 L 210,210" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="400" y="203" text-anchor="middle" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">hit: bottom row</text>
+  </g>
+  <g class="edge" data-from="LEFT_INIT" data-to="SCAN_LEFT">
+    <path d="M 130,230 L 130,320" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="122" y="280" text-anchor="end" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">left &gt; 0</text>
+  </g>
+  <g class="edge" data-from="LEFT_INIT" data-to="RIGHT_INIT">
+    <path d="M 190,230 L 190,265 L 400,265 L 400,320" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="408" y="297" text-anchor="start" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">left = 0</text>
+  </g>
+  <g class="edge" data-from="SCAN_LEFT" data-to="SCAN_LEFT">
+    <path d="M 110,360 C 110,390 135,390 135,360" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="142" y="383" text-anchor="start" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">down the columns</text>
+  </g>
+  <g class="edge" data-from="SCAN_LEFT" data-to="RIGHT_INIT">
+    <path d="M 210,340 L 320,340" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="265" y="333" text-anchor="middle" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">hit / done</text>
+  </g>
+  <g class="edge" data-from="RIGHT_INIT" data-to="SCAN_RIGHT">
+    <path d="M 480,340 L 860,340" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="670" y="333" text-anchor="middle" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">right &lt; last</text>
+  </g>
+  <g class="edge" data-from="RIGHT_INIT" data-to="AREA_INIT">
+    <path d="M 440,360 L 440,402 L 1170,402 L 1170,360" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="670" y="395" text-anchor="middle" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">right = last</text>
+  </g>
+  <g class="edge" data-from="SCAN_RIGHT" data-to="SCAN_RIGHT">
+    <path d="M 970,320 C 970,290 995,290 995,320" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="1002" y="300" text-anchor="start" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">down the columns</text>
+  </g>
+  <g class="edge" data-from="SCAN_RIGHT" data-to="AREA_INIT">
+    <path d="M 1020,340 L 1130,340" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="1075" y="333" text-anchor="middle" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">hit / done</text>
+  </g>
+  <g class="edge" data-from="AREA_INIT" data-to="MULTIPLY">
+    <path d="M 1210,360 L 1210,460" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="1202" y="436" text-anchor="end" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">height × width</text>
+  </g>
+  <g class="edge" data-from="MULTIPLY" data-to="WRITE_HIGH">
+    <path d="M 1130,480 L 1020,480" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  </g>
+  <g class="edge" data-from="WRITE_HIGH" data-to="WRITE_LOW">
+    <path d="M 860,480 L 750,480" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  </g>
+  <g class="edge" data-from="WRITE_LOW" data-to="DONE_HIGH">
+    <path d="M 590,480 L 480,480" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  </g>
+  <g class="edge" data-from="DONE_HIGH" data-to="DONE_LOW">
+    <path d="M 320,480 L 210,480" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  </g>
+  <g class="edge" data-from="DONE_LOW" data-to="IDLE">
+    <path d="M 50,480 L 32,480 L 32,80 L 50,80" fill="none" stroke="#1e1e1c" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="40" y="436" text-anchor="start" font-size="18" fill="#1e1e1c" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">next image</text>
+  </g>
+  <g id="IDLE" class="node">
+    <rect x="50" y="60" width="160" height="40" rx="10" fill="#81cff3" stroke="#1e1e1c" stroke-width="1.4"/>
+    <text x="130" y="87" text-anchor="middle" font-size="20" fill="#1e1e1c">IDLE</text>
+  </g>
+  <g id="HEADER" class="node">
+    <rect x="590" y="60" width="160" height="40" rx="10" fill="#ffc80a" stroke="#1e1e1c" stroke-width="1.4"/>
+    <text x="670" y="87" text-anchor="middle" font-size="20" fill="#1e1e1c">HEADER</text>
+  </g>
+  <g id="SIZE" class="node">
+    <rect x="1130" y="60" width="160" height="40" rx="10" fill="#3ae13a" stroke="#1e1e1c" stroke-width="1.4"/>
+    <text x="1210" y="87" text-anchor="middle" font-size="20" fill="#1e1e1c">SIZE</text>
+  </g>
+  <g id="SCAN_TOP" class="node">
+    <rect x="1130" y="190" width="160" height="40" rx="10" fill="#ffc80a" stroke="#1e1e1c" stroke-width="1.4"/>
+    <text x="1210" y="217" text-anchor="middle" font-size="20" fill="#1e1e1c">SCAN_TOP</text>
+  </g>
+  <g id="SCAN_BOTTOM" class="node">
+    <rect x="590" y="190" width="160" height="40" rx="10" fill="#ffc80a" stroke="#1e1e1c" stroke-width="1.4"/>
+    <text x="670" y="217" text-anchor="middle" font-size="20" fill="#1e1e1c">SCAN_BOTTOM</text>
+  </g>
+  <g id="LEFT_INIT" class="node">
+    <rect x="50" y="190" width="160" height="40" rx="10" fill="#81cff3" stroke="#1e1e1c" stroke-width="1.4"/>
+    <text x="130" y="217" text-anchor="middle" font-size="20" fill="#1e1e1c">LEFT_INIT</text>
+  </g>
+  <g id="SCAN_LEFT" class="node">
+    <rect x="50" y="320" width="160" height="40" rx="10" fill="#ffc80a" stroke="#1e1e1c" stroke-width="1.4"/>
+    <text x="130" y="347" text-anchor="middle" font-size="20" fill="#1e1e1c">SCAN_LEFT</text>
+  </g>
+  <g id="RIGHT_INIT" class="node">
+    <rect x="320" y="320" width="160" height="40" rx="10" fill="#81cff3" stroke="#1e1e1c" stroke-width="1.4"/>
+    <text x="400" y="347" text-anchor="middle" font-size="20" fill="#1e1e1c">RIGHT_INIT</text>
+  </g>
+  <g id="SCAN_RIGHT" class="node">
+    <rect x="860" y="320" width="160" height="40" rx="10" fill="#ffc80a" stroke="#1e1e1c" stroke-width="1.4"/>
+    <text x="940" y="347" text-anchor="middle" font-size="20" fill="#1e1e1c">SCAN_RIGHT</text>
+  </g>
+  <g id="AREA_INIT" class="node">
+    <rect x="1130" y="320" width="160" height="40" rx="10" fill="#3ae13a" stroke="#1e1e1c" stroke-width="1.4"/>
+    <text x="1210" y="347" text-anchor="middle" font-size="20" fill="#1e1e1c">AREA_INIT</text>
+  </g>
+  <g id="MULTIPLY" class="node">
+    <rect x="1130" y="460" width="160" height="40" rx="10" fill="#3ae13a" stroke="#1e1e1c" stroke-width="1.4"/>
+    <text x="1210" y="487" text-anchor="middle" font-size="20" fill="#1e1e1c">MULTIPLY</text>
+  </g>
+  <g id="WRITE_HIGH" class="node">
+    <rect x="860" y="460" width="160" height="40" rx="10" fill="#ffc80a" stroke="#1e1e1c" stroke-width="1.4"/>
+    <text x="940" y="487" text-anchor="middle" font-size="20" fill="#1e1e1c">WRITE_HIGH</text>
+  </g>
+  <g id="WRITE_LOW" class="node">
+    <rect x="590" y="460" width="160" height="40" rx="10" fill="#ffc80a" stroke="#1e1e1c" stroke-width="1.4"/>
+    <text x="670" y="487" text-anchor="middle" font-size="20" fill="#1e1e1c">WRITE_LOW</text>
+  </g>
+  <g id="DONE_HIGH" class="node">
+    <rect x="320" y="460" width="160" height="40" rx="10" fill="#81cff3" stroke="#1e1e1c" stroke-width="1.4"/>
+    <text x="400" y="487" text-anchor="middle" font-size="20" fill="#1e1e1c">DONE_HIGH</text>
+  </g>
+  <g id="DONE_LOW" class="node">
+    <rect x="50" y="460" width="160" height="40" rx="10" fill="#81cff3" stroke="#1e1e1c" stroke-width="1.4"/>
+    <text x="130" y="487" text-anchor="middle" font-size="20" fill="#1e1e1c">DONE_LOW</text>
+  </g>
+  <text x="665" y="548" text-anchor="middle" font-size="18" fill="#1e1e1c">STATE MACHINE – 2026 REWRITE   ·   orange: reads or writes the RAM   ·   green: computes   ·   blue: control</text>
+</svg>

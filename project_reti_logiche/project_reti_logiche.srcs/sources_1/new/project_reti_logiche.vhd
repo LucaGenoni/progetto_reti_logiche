@@ -49,8 +49,7 @@ begin
     begin
         if (i_rst = '1') then --Controllo segnale di reset -Asincrono-
             state <= START_WAIT;
-        end if;
-        if (rising_edge(i_clk)) then --Sincronizzazione sul fronte di salita del clock
+        elsif (rising_edge(i_clk)) then --Sincronizzazione sul fronte di salita del clock
             case state is
                 when START_WAIT => 
                     if (i_start = '1') then --Attendi il segnale di start
@@ -73,7 +72,7 @@ begin
                         o_address <= current_address;
                         state <= WAIT_CLOCK_CICLE;
     
-                     elsif( conv_integer(current_address) > 3 and current_address < DIM) then 
+                     elsif( conv_integer(current_address) > 3 and current_address < DIM - 1) then --DIM - 1 is the last pixel (fixed in 2026: the loop used to read one byte past the image) 
                        o_en <= '1';
                        o_we <= '0';
                        current_address := current_address + "0000000000000001";
@@ -180,10 +179,15 @@ begin
                                     
                 when CALC_AREA => --Decide come verrà calcolata l'area
                     --Calcolo Area
-                    if(SOGLIA = 0) then
+                    --Fixed in 2026: an empty image is checked before the threshold, which is
+                    --not read when N_COLONNE or N_RIGHE is 0 and would keep an old value.
+                    if(N_COLONNE = 0 or N_RIGHE = 0) then
+                        area:="0000000000000000";
+                        state <= MSB_WRITE;
+                    elsif(SOGLIA = 0) then
                         area:=DIM - 5;
                         state <= MSB_WRITE;
-                    elsif(N_COLONNE = 0 or N_RIGHE = 0 or (x_min > x_max and y_min > y_max)) then
+                    elsif(x_min > x_max and y_min > y_max) then
                         area:="0000000000000000";
                         state <= MSB_WRITE;
                     else

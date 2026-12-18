@@ -1,1 +1,24 @@
 .DS_Store
+
+# Vivado: generated on every synthesis, implementation and simulation run
+project_reti_logiche/.Xil/
+project_reti_logiche/*.cache/
+project_reti_logiche/*.hw/
+project_reti_logiche/*.ip_user_files/
+project_reti_logiche/*.runs/
+project_reti_logiche/*.sim/
+vivado*.jou
+vivado*.log
+vivado*.str
+vivado_pid*.zip
+*.lck
+
+# GHDL
+*.cf
+*.o
+
+# Synthesis output (scripts/synth.sh)
+build/
+
+# Rust build output
+sim/target/
