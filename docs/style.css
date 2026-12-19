@@ -1,44 +1,13 @@
+/* The shared theme (base/tema.css) comes first; this file holds what is
+   specific to the simulator page. */
+
 :root {
-  --paper: #f4f2ec;
-  --panel: #fbfaf6;
-  --ink: #1e1e1c;
-  --muted: #5b5a55;
-  --rule: #d6d2c6;
-  --hit: #2f7d4f;
-  --box: #c26a00;
-  --now: #1f5fbf;
-  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
-  color-scheme: light;
+  --width: 80rem;
 }
 
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-
-.intro, main, footer, noscript .warning {
-  max-width: 80rem;
-  margin: 0 auto;
-  padding: 0 1.25rem;
-}
-
-.intro { padding-top: 2rem; }
-.kicker { margin: 0; color: var(--muted); font-size: .9rem; letter-spacing: .02em; }
-h1 { margin: .2rem 0 .5rem; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; }
-.lead { max-width: 46rem; margin: 0 0 .5rem; font-size: 1.1rem; }
-.links { margin: 0 0 1rem; }
-a { color: var(--now); }
-
-h2 { margin: 2rem 0 .4rem; font-size: 1.5rem; border-top: 1px solid var(--rule); padding-top: 1.1rem; }
+h2 { margin-bottom: .4rem; }
 h3 { margin: 2rem 0 .4rem; font-size: 1.15rem; }
-section > p, .prose { max-width: 46rem; }
-code { font-family: var(--mono); font-size: .92em; }
-input, select, button { font: inherit; }
+.prose { max-width: 46rem; }
 input[type="number"] { width: 4.5rem; }
 output { font-family: var(--mono); }
 
@@ -61,16 +30,10 @@ output { font-family: var(--mono); }
 
 /* The bar that drives the simulator stays in view while the page scrolls. */
 .toolbar {
-  position: sticky;
-  top: 0;
-  z-index: 5;
   display: flex;
   flex-direction: column;
   gap: .45rem;
   margin: .8rem 0 0;
-  padding: .6rem 0;
-  background: var(--paper);
-  border-bottom: 1px solid var(--rule);
 }
 .toolbar-row {
   display: flex;
@@ -101,7 +64,7 @@ output { font-family: var(--mono); }
 }
 .designs label:first-child span { border-left: 0; }
 .designs input:checked + span { background: var(--ink); color: var(--paper); }
-.designs input:focus-visible + span { outline: 3px solid var(--now); outline-offset: -3px; }
+.designs input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: -3px; }
 
 .transport button {
   min-width: 2.5rem;
@@ -133,7 +96,7 @@ output { font-family: var(--mono); }
   border: 1px solid var(--ink);
   background: var(--panel);
 }
-.led.high { background: var(--box); }
+.led.high { background: var(--warn); }
 
 /* Image and state chart side by side, sized to the window. */
 .lab {
@@ -165,9 +128,9 @@ output { font-family: var(--mono); }
 
 .legend { margin: .5rem 0 0; font-size: .82rem; color: var(--muted); }
 .swatch { display: inline-block; width: .8rem; height: .8rem; margin: 0 .25rem 0 .6rem; vertical-align: -.1rem; border: 2px solid; }
-.swatch.hit { border-color: var(--hit); }
-.swatch.box { border-color: var(--box); }
-.swatch.now { border-color: var(--now); }
+.swatch.hit { border-color: var(--ok); }
+.swatch.box { border-color: var(--warn); }
+.swatch.now { border-color: var(--accent); }
 .legend .swatch:first-child { margin-left: 0; }
 
 .edit { margin-top: .6rem; font-size: .92rem; }
@@ -176,14 +139,14 @@ output { font-family: var(--mono); }
 
 .result { margin: .6rem 0 0; min-height: 1.5em; }
 .result strong { font-family: var(--mono); }
-.result .warn { color: var(--box); }
+.result .warn { color: var(--warn); }
 
 .chart { margin: 0; }
 .chart-frame { position: relative; width: min(100%, 40vh * 2198 / 1387); margin: 0 auto; }
 .chart img { display: block; width: 100%; height: auto; }
 #highlight {
   position: absolute;
-  border: 3px solid var(--box);
+  border: 3px solid var(--warn);
   border-radius: 6px;
   box-shadow: 0 0 0 4px rgb(194 106 0 / .25);
   pointer-events: none;
@@ -191,7 +154,7 @@ output { font-family: var(--mono); }
 }
 .chart-svg svg { display: block; width: 100%; height: auto; }
 .chart-svg g.node rect { transition: stroke .08s, stroke-width .08s; }
-.chart-svg g.node.on rect { stroke: var(--box); stroke-width: 6; }
+.chart-svg g.node.on rect { stroke: var(--warn); stroke-width: 6; }
 figcaption { margin-top: .4rem; font-size: .82rem; color: var(--muted); }
 
 .ports {
@@ -227,11 +190,11 @@ th { font-weight: 500; color: var(--muted); }
 .prose ul { padding-left: 1.2rem; }
 .prose li { margin-bottom: .4rem; }
 
-footer { margin-top: 3rem; padding-bottom: 2.5rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
-.warning { background: #fff3dc; border: 1px solid var(--box); padding: .6rem .9rem; border-radius: 4px; }
+footer { border-top: 1px solid var(--rule); }
+.warning { background: #fff3dc; border: 1px solid var(--warn); padding: .6rem .9rem; border-radius: 4px; }
 
 button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, canvas:focus-visible, summary:focus-visible {
-  outline: 3px solid var(--now);
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 

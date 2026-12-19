@@ -1,0 +1,104 @@
+/* Shared theme of the project pages of lucagenoni.github.io.
+   Generated copy: edit the shared base, not this file. */
+
+:root {
+  --paper: #f4f2ec;
+  --panel: #fbfaf6;
+  --ink: #1e1e1c;
+  --muted: #5b5a55;
+  --rule: #d6d2c6;
+  --accent: #1f5fbf;
+  --ok: #2f7d4f;
+  --warn: #c26a00;
+  --no: #a8321e;
+  --home: #0f2738;
+  --home-ink: #f1e9d8;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --width: 72rem;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 var(--sans);
+}
+
+.intro, main, footer, noscript .warning {
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.intro { padding-top: 2rem; }
+.kicker { margin: 0; color: var(--muted); font-size: .9rem; letter-spacing: .02em; }
+h1 { margin: .2rem 0 .5rem; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; }
+.lead { max-width: 46rem; margin: 0 0 .5rem; font-size: 1.1rem; }
+.links { margin: 0 0 1rem; }
+a { color: var(--accent); }
+
+h2 { margin: 2rem 0 .8rem; font-size: 1.5rem; border-top: 1px solid var(--rule); padding-top: 1.1rem; }
+section > p { max-width: 46rem; }
+code { font-family: var(--mono); font-size: .92em; }
+input, select, button { font: inherit; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: .8rem;
+  min-width: 0;
+}
+
+/* The bar that drives the demo stays in view while the page scrolls. */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: .6rem 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+footer { margin-top: 3rem; padding-bottom: 2.5rem; color: var(--muted); font-size: .9rem; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The way back to the portfolio, on top of every project page. */
+.home-bar {
+  background: var(--home);
+  color: var(--home-ink);
+  font: 500 .9rem/1.4 var(--sans);
+}
+.home-bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .2rem 1.2rem;
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: .45rem 1.25rem;
+}
+.home-bar ul { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; margin: 0; padding: 0; list-style: none; }
+.home-bar a { color: var(--home-ink); text-decoration: none; overflow-wrap: anywhere; }
+.home-bar a:hover { text-decoration: underline; }
+.home-bar a:focus-visible { outline: 2px solid var(--home-ink); outline-offset: 2px; }
+.home-bar .home { font-weight: 600; }
